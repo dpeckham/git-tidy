@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - name: Install zsh
+        run: sudo apt-get update && sudo apt-get install -y zsh
       - name: shellcheck install.sh
         run: shellcheck install.sh
       - name: zsh syntax check git-tidy
@@ -20,7 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - name: Install zsh
+        run: sudo apt-get update && sudo apt-get install -y zsh
       - name: Install and run --version
         run: |
           make install PREFIX="$RUNNER_TEMP/prefix"
