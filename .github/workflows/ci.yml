@@ -6,17 +6,21 @@ on:
     branches: [main]
 
 jobs:
-  shellcheck:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run shellcheck
-        run: shellcheck git-tidy install.sh
+      - uses: jdx/mise-action@v2
+      - name: shellcheck install.sh
+        run: shellcheck install.sh
+      - name: zsh syntax check git-tidy
+        run: zsh -n git-tidy
 
   smoke:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
       - name: Install and run --version
         run: |
           make install PREFIX="$RUNNER_TEMP/prefix"

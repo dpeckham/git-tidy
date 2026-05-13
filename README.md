@@ -17,23 +17,16 @@ $ git tidy
 
 Run with `-i` for an interactive prompt before each destructive action, or pass a directory to tidy every repo found beneath it.
 
+> This is a zsh port of [dbaggott/git-tidy](https://github.com/dbaggott/git-tidy). The upstream script requires bash 4+, which forces `brew install bash` on macOS (system bash is 3.2). zsh ships with macOS by default and has everything the script needs, so this fork drops that install step.
+
 ## Install
 
-Pick one. All three are equivalent — they install the same script.
-
-### Homebrew (recommended on macOS)
-
-```sh
-brew tap dbaggott/tap
-brew install git-tidy
-```
-
-Upgrade with `brew upgrade git-tidy`.
+Pick one. Both install the same script.
 
 ### One-liner installer
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/dbaggott/git-tidy/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dpeckham/git-tidy/main/install.sh | bash
 ```
 
 Installs to `~/.local/bin/git-tidy`. Override the install prefix with `PREFIX=/usr/local`. Upgrade with `git tidy --self-upgrade`.
@@ -41,7 +34,7 @@ Installs to `~/.local/bin/git-tidy`. Override the install prefix with `PREFIX=/u
 ### From source
 
 ```sh
-git clone https://github.com/dbaggott/git-tidy.git
+git clone https://github.com/dpeckham/git-tidy.git
 cd git-tidy
 make install                        # installs to ~/.local/bin
 # or: make install PREFIX=/usr/local
@@ -66,7 +59,7 @@ Run `git tidy --help` for details on what each cleanup step does and what it ski
 
 ## Requirements
 
-Bash 4+ and `git`. On macOS the system bash is 3.2 — install a newer bash via Homebrew (`brew install bash`) or use the Homebrew install method, which handles this automatically.
+`zsh` (5.x or newer) and `git`. macOS 10.15 (Catalina) and later ship a compatible zsh by default; on Linux distros, install `zsh` via your package manager. The `install.sh` bootstrapper itself is bash-compatible (works with bash 3.2+), but the `git-tidy` script it installs runs under zsh.
 
 ## License
 
