@@ -2,18 +2,18 @@
 # git-tidy installer — downloads the latest git-tidy script into PREFIX/bin.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/dbaggott/git-tidy/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/dpeckham/git-tidy/main/install.sh | bash
 #
 # Env overrides:
 #   PREFIX  Install prefix (default: $HOME/.local). Binary goes in $PREFIX/bin.
-#   REF     Git ref to install from (default: main). Use a tag like v0.1.0 for a pinned install.
+#   REF     Git ref to install from (default: main). Use a tag like v0.2.0 for a pinned install.
 
 set -euo pipefail
 
 PREFIX="${PREFIX:-$HOME/.local}"
 REF="${REF:-main}"
 BINDIR="$PREFIX/bin"
-URL="https://raw.githubusercontent.com/dbaggott/git-tidy/$REF/git-tidy"
+URL="https://raw.githubusercontent.com/dpeckham/git-tidy/$REF/git-tidy"
 TARGET="$BINDIR/git-tidy"
 
 mkdir -p "$BINDIR"
@@ -24,8 +24,8 @@ trap 'rm -f "$tmp"' EXIT
 echo "Downloading git-tidy from $URL"
 curl -fsSL "$URL" -o "$tmp"
 
-# Sanity check: must be a bash script.
-if ! head -1 "$tmp" | grep -q '^#!/usr/bin/env bash'; then
+# Sanity check: must be a zsh script.
+if ! head -1 "$tmp" | grep -q '^#!/usr/bin/env zsh'; then
   echo "install: downloaded file does not look like git-tidy" >&2
   exit 1
 fi
